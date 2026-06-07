@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MC PHARMACY - مركز الدواء</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0a0e1a;--surface:#111827;--surface2:#1a2235;--surface3:#1e2d42;
+  --border:#2a3a52;--accent:#00d4aa;--accent2:#0099ff;--accent3:#ff6b35;
+  --text:#e8f0fe;--text2:#94a3b8;--text3:#64748b;
+  --green:#10b981;--red:#ef4444;--yellow:#f59e0b;--purple:#8b5cf6;
+  --shadow:0 8px 32px rgba(0,0,0,0.4);--radius:16px;--radius-sm:10px;
+}
+[data-theme="light"]{
+  --bg:#f0f4ff;--surface:#ffffff;--surface2:#f8faff;--surface3:#eef2ff;
+  --border:#d1d9f0;--text:#0f172a;--text2:#475569;--text3:#94a3b8;
+  --shadow:0 8px 32px rgba(0,50,150,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo','Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;direction:rtl;transition:background .3s,color .3s;}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--surface)}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+/* LOGIN */
+#loginPage{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);position:relative;overflow:hidden;}
+#loginPage::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(0,212,170,.15) 0%,transparent 70%);top:-200px;left:-200px;animation:pulse 4s ease-in-out infinite;}
+#loginPage::after{content:'';position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(0,153,255,.12) 0%,transparent 70%);bottom:-100px;right:-100px;animation:pulse 4s ease-in-out infinite reverse;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:.7}}
+.login-card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:48px 40px;width:420px;max-width:95vw;position:relative;z-index:1;box-shadow:var(--shadow),0 0 60px rgba(0,212,170,.1);animation:slideIn .6s cubic-bezier(.34,1.56,.64,1);}
+@keyframes slideIn{from{opacity:0;transform:translateY(40px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+.login-logo{text-align:center;margin-bottom:32px;}
+.login-logo .icon{width:80px;height:80px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:36px;box-shadow:0 8px 24px rgba(0,212,170,.4);animation:iconFloat 3s ease-in-out infinite;}
+@keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.login-logo h1{font-size:28px;font-weight:900;color:var(--accent);letter-spacing:2px;}
+.login-logo h2{font-size:20px;font-weight:700;color:var(--text);margin-top:4px;}
+.login-logo p{font-size:13px;color:var(--text2);margin-top:4px;}
+.form-group{margin-bottom:20px;}
+.form-group label{display:block;font-size:13px;font-weight:600;color:var(--text2);margin-bottom:8px;}
+.form-group input{width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;color:var(--text);font-family:'Cairo',sans-serif;font-size:15px;transition:all .3s;direction:ltr;text-align:right;}
+.form-group input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,170,.15);}
+.login-btn{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:var(--radius-sm);padding:15px;color:#fff;font-family:'Cairo',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all .3s;}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,212,170,.4);}
+.error-msg{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:8px;padding:10px 14px;color:var(--red);font-size:13px;margin-top:12px;display:none;text-align:center;}
+
+/* WELCOME */
+#welcomePopup{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:9999;backdrop-filter:blur(8px);}
+.welcome-box{background:var(--surface);border-radius:24px;padding:48px;text-align:center;border:2px solid var(--accent);box-shadow:0 0 80px rgba(0,212,170,.4);}
+.welcome-emoji{font-size:80px;animation:bounce .6s infinite alternate;display:block;}
+@keyframes bounce{from{transform:translateY(0) rotate(-5deg) scale(1)}to{transform:translateY(-20px) rotate(5deg) scale(1.1)}}
+.welcome-box h2{font-size:36px;font-weight:900;color:var(--accent);margin:16px 0 8px;letter-spacing:2px;animation:explode .5s ease-out;}
+@keyframes explode{0%{transform:scale(0) rotate(180deg);opacity:0}70%{transform:scale(1.3) rotate(-5deg)}100%{transform:scale(1) rotate(0deg);opacity:1}}
+.welcome-box p{color:var(--text2);font-size:16px;}
+.welcome-close{margin-top:24px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:10px;padding:12px 32px;color:#fff;font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;cursor:pointer;}
+
+/* HEADER */
+#mainApp{display:none;}
+.header{background:var(--surface);border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,.2);}
+.header-logo{display:flex;align-items:center;gap:12px;}
+.header-logo .icon{width:40px;height:40px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.header-logo h1{font-size:18px;font-weight:900;color:var(--accent);}
+.header-logo span{font-size:12px;color:var(--text2);display:block;}
+.header-actions{display:flex;align-items:center;gap:12px;}
+.icon-btn{width:40px;height:40px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--text);transition:all .2s;}
+.icon-btn:hover{background:var(--surface3);border-color:var(--accent);}
+
+/* NAV */
+.nav-tabs{background:var(--surface);border-bottom:1px solid var(--border);display:flex;padding:0 24px;gap:4px;overflow-x:auto;}
+.nav-tab{padding:14px 20px;border:none;background:transparent;color:var(--text2);font-family:'Cairo',sans-serif;font-size:14px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:8px;}
+.nav-tab:hover{color:var(--text);}
+.nav-tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+/* CONTENT */
+.content{padding:24px;max-width:1400px;margin:0 auto;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* GRID */
+.dashboard-grid{display:grid;grid-template-columns:1fr 420px;gap:24px;}
+@media(max-width:900px){.dashboard-grid{grid-template-columns:1fr}}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);}
+.card-title{font-size:16px;font-weight:700;color:var(--text);margin-bottom:20px;display:flex;align-items:center;gap:8px;}
+.card-title .badge{background:rgba(0,212,170,.15);color:var(--accent);border-radius:6px;padding:2px 8px;font-size:12px;}
+
+/* SEARCH */
+.search-wrapper{position:relative;margin-bottom:16px;}
+.search-input{width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:14px 48px 14px 16px;color:var(--text);font-family:'Cairo',sans-serif;font-size:15px;transition:all .3s;direction:rtl;}
+.search-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,170,.15);}
+.search-icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:18px;}
+.autocomplete-list{position:absolute;top:100%;right:0;left:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);box-shadow:var(--shadow);z-index:50;max-height:240px;overflow-y:auto;display:none;}
+.autocomplete-item{padding:12px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:background .15s;border-bottom:1px solid var(--border);font-size:14px;}
+.autocomplete-item:last-child{border-bottom:none;}
+.autocomplete-item:hover{background:var(--surface2);}
+.autocomplete-item .price{color:var(--accent);font-weight:700;font-size:12px;}
+.autocomplete-item .stock-badge{font-size:11px;padding:1px 6px;border-radius:4px;font-weight:600;}
+.stock-ok{background:rgba(16,185,129,.15);color:var(--green);}
+.stock-low{background:rgba(245,158,11,.15);color:var(--yellow);}
+.stock-out{background:rgba(239,68,68,.15);color:var(--red);}
+
+/* MED RESULT */
+.med-result{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px;display:none;}
+.med-result.show{display:block;animation:fadeIn .3s ease;}
+.med-name{font-size:20px;font-weight:700;color:var(--accent);margin-bottom:4px;direction:ltr;text-align:right;}
+.med-price{color:var(--text2);font-size:14px;margin-bottom:4px;}
+.med-price span{color:var(--yellow);font-weight:700;font-size:18px;}
+.med-stock-info{font-size:13px;margin-bottom:14px;}
+.qty-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.qty-btn{width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:var(--surface3);color:var(--text);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.qty-btn:hover{background:var(--accent);color:#fff;}
+.qty-input{width:64px;text-align:center;background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:8px;color:var(--text);font-family:'Cairo',sans-serif;font-size:15px;}
+.add-btn{flex:1;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:10px;padding:12px 20px;color:#fff;font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .3s;}
+.add-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,212,170,.3);}
+.add-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+
+/* INVOICE */
+.invoice-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px;}
+.invoice-items{min-height:100px;}
+.invoice-empty{text-align:center;color:var(--text3);padding:32px 0;font-size:14px;}
+.invoice-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.invoice-row:last-child{border-bottom:none;}
+.inv-name{flex:1;font-weight:600;direction:ltr;text-align:right;}
+.inv-qty{color:var(--text2);min-width:40px;text-align:center;}
+.inv-price{color:var(--yellow);font-weight:700;min-width:80px;text-align:left;}
+.inv-del{color:var(--red);cursor:pointer;font-size:16px;padding:4px;border-radius:6px;transition:background .2s;}
+.inv-del:hover{background:rgba(239,68,68,.15);}
+.invoice-total{margin-top:16px;padding-top:16px;border-top:2px solid var(--border);}
+.total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:14px;}
+.total-final{font-size:20px;font-weight:900;color:var(--accent);}
+.discount-tag{background:rgba(16,185,129,.15);color:var(--green);border-radius:6px;padding:2px 8px;font-size:12px;}
+
+/* DISCOUNT */
+.discount-section{margin-top:16px;}
+.discount-input{width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;color:var(--text);font-family:'Cairo',sans-serif;font-size:14px;direction:ltr;text-align:right;transition:all .3s;}
+.discount-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,170,.15);}
+.discount-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;display:none;}
+.disc-btn{flex:1;border:1.5px solid var(--border);background:var(--surface2);border-radius:8px;padding:10px;color:var(--text);font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.disc-btn:hover,.disc-btn.active{background:var(--green);color:#fff;border-color:var(--green);}
+
+/* BUTTONS */
+.action-btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;}
+.btn{flex:1;border:none;border-radius:10px;padding:12px 16px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;}
+.btn-danger{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.3);}
+.btn-warning{background:rgba(245,158,11,.15);color:var(--yellow);border:1px solid rgba(245,158,11,.3);}
+.btn-purple{background:rgba(139,92,246,.15);color:var(--purple);border:1px solid rgba(139,92,246,.3);}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.1);}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--green);color:#fff;padding:12px 24px;border-radius:50px;font-size:14px;font-weight:700;z-index:9999;transition:transform .4s cubic-bezier(.34,1.56,.64,1);box-shadow:0 8px 24px rgba(0,0,0,.3);}
+#toast.show{transform:translateX(-50%) translateY(0);}
+
+/* INVENTORY TABLE */
+.inv-table-wrap{overflow-x:auto;}
+.inv-table{width:100%;border-collapse:collapse;font-size:13px;}
+.inv-table th{background:var(--surface2);padding:12px 14px;text-align:right;font-weight:700;color:var(--text2);border-bottom:2px solid var(--border);white-space:nowrap;}
+.inv-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle;}
+.inv-table tr:hover td{background:var(--surface2);}
+.inv-table tr.low-row td{background:rgba(245,158,11,.04);}
+.inv-table tr.out-row td{background:rgba(239,68,68,.04);}
+.stock-chip{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.qty-edit{width:70px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:5px 8px;color:var(--text);font-family:'Cairo',sans-serif;font-size:13px;text-align:center;}
+.qty-edit:focus{outline:none;border-color:var(--accent);}
+.save-qty-btn{background:var(--accent);border:none;border-radius:6px;padding:5px 10px;color:#fff;font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:background .2s;}
+.save-qty-btn:hover{background:var(--accent2);}
+
+/* RECORDS TABLE */
+.records-table{width:100%;border-collapse:collapse;font-size:14px;}
+.records-table th{background:var(--surface2);padding:12px 16px;text-align:right;font-weight:700;color:var(--text2);border-bottom:2px solid var(--border);}
+.records-table td{padding:12px 16px;border-bottom:1px solid var(--border);color:var(--text);}
+.records-table tr:hover td{background:var(--surface2);}
+.rec-badge{background:rgba(0,212,170,.15);color:var(--accent);border-radius:6px;padding:2px 10px;font-size:12px;}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:24px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px;text-align:center;}
+.stat-icon{font-size:32px;margin-bottom:8px;display:block;}
+.stat-value{font-size:24px;font-weight:900;color:var(--accent);}
+.stat-label{font-size:12px;color:var(--text2);margin-top:4px;}
+
+/* SECTION TITLE */
+.section-title{font-size:22px;font-weight:900;color:var(--text);margin-bottom:24px;display:flex;align-items:center;gap:10px;}
+.section-title span{font-size:28px;}
+.no-records{text-align:center;padding:48px;color:var(--text3);font-size:15px;}
+
+/* FILTERS BAR */
+.filters-bar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center;}
+.filter-btn{padding:7px 16px;border-radius:20px;border:1.5px solid var(--border);background:var(--surface2);color:var(--text2);font-family:'Cairo',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;}
+.filter-btn.active,.filter-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.filter-input{flex:1;min-width:180px;background:var(--surface2);border:1.5px solid var(--border);border-radius:20px;padding:8px 16px;color:var(--text);font-family:'Cairo',sans-serif;font-size:13px;direction:rtl;}
+.filter-input:focus{outline:none;border-color:var(--accent);}
+
+/* FLOATING PILLS */
+.floating-pills{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
+.pill{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:.06;animation:floatPill linear infinite;}
+@keyframes floatPill{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:.08}90%{opacity:.08}100%{transform:translateY(-100px) rotate(720deg);opacity:0}}
+
+/* LOW STOCK ALERT BANNER */
+.alert-banner{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:var(--yellow);display:none;align-items:center;gap:8px;}
+.alert-banner.show{display:flex;}
+
+@media print{
+  body *{visibility:hidden;}
+  #printArea,#printArea *{visibility:visible;}
+  #printArea{position:fixed;inset:0;background:#fff;color:#000;padding:40px;direction:rtl;font-family:'Cairo',sans-serif;}
+}
+#printArea{display:none;}
+</style>
+</head>
+<body>
+
+<div class="floating-pills" id="floatingPills"></div>
+
+<!-- LOGIN -->
+<div id="loginPage">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="icon">💊</div>
+      <h1>MC PHARMACY</h1>
+      <h2>مركز الدواء</h2>
+      <p>نظام إدارة الصيدلية المتكامل</p>
+    </div>
+    <div class="form-group">
+      <label>اسم المستخدم</label>
+      <input type="text" id="loginUser" placeholder="أدخل اسم المستخدم">
+    </div>
+    <div class="form-group">
+      <label>كلمة المرور</label>
+      <input type="password" id="loginPass" placeholder="أدخل كلمة المرور" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="login-btn" onclick="doLogin()">🔐 دخول</button>
+    <div class="error-msg" id="loginError">❌ كلمة المرور غلط يا صديقي! جرب تاني 😅</div>
+  </div>
+</div>
+
+<!-- WELCOME -->
+<div id="welcomePopup">
+  <div class="welcome-box">
+    <span class="welcome-emoji">🎉</span>
+    <h2>WELCOME MOHAMED!</h2>
+    <p>أهلاً وسهلاً في مركز الدواء 💊</p>
+    <p style="color:var(--text3);font-size:13px;margin-top:8px;">يا هلا يا دكتور محمد! 🏥</p>
+    <button class="welcome-close" onclick="closeWelcome()">ابدأ العمل 🚀</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="mainApp">
+  <header class="header">
+    <div class="header-logo">
+      <div class="icon">💊</div>
+      <div><h1>MC PHARMACY</h1><span>مركز الدواء</span></div>
+    </div>
+    <div class="header-actions">
+      <div id="lowStockCount" style="font-size:12px;color:var(--yellow);display:none;cursor:pointer;" onclick="showTab('inventory',this)"></div>
+      <div id="currentTime" style="font-size:13px;color:var(--text2);"></div>
+      <button class="icon-btn" onclick="toggleTheme()">🌙</button>
+      <button class="icon-btn" onclick="logout()">🚪</button>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="showTab('dashboard',this)">🏥 لوحة التحكم</button>
+    <button class="nav-tab" onclick="showTab('inventory',this)">📦 المخزن</button>
+    <button class="nav-tab" onclick="showTab('records',this)">📋 سجل الفواتير</button>
+    <button class="nav-tab" onclick="showTab('stats',this)">📊 الإحصائيات</button>
+  </nav>
+
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div id="tab-dashboard" class="tab-panel active">
+      <div id="lowStockBanner" class="alert-banner">
+        ⚠️ <span id="lowStockMsg"></span>
+        <button onclick="showTab('inventory',document.querySelectorAll('.nav-tab')[1])" style="margin-right:auto;background:var(--yellow);border:none;border-radius:6px;padding:4px 12px;color:#000;font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;cursor:pointer;">عرض المخزن</button>
+      </div>
+      <div class="dashboard-grid">
+        <!-- LEFT -->
+        <div>
+          <div class="card" style="margin-bottom:24px;">
+            <div class="card-title">🔍 البحث عن دواء <span class="badge">100 دواء</span></div>
+            <div class="search-wrapper">
+              <span class="search-icon">🔍</span>
+              <input type="text" class="search-input" id="searchInput" placeholder="ابحث بالاسم..." oninput="handleSearch(this.value)" autocomplete="off">
+              <div class="autocomplete-list" id="autocompleteList"></div>
+            </div>
+            <div class="med-result" id="medResult">
+              <div class="med-name" id="resName"></div>
+              <div class="med-price">السعر: <span id="resPrice"></span> جنيه</div>
+              <div class="med-stock-info" id="resStock"></div>
+              <div class="qty-row">
+                <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                <input type="number" class="qty-input" id="qtyInput" value="1" min="1">
+                <button class="qty-btn" onclick="changeQty(1)">+</button>
+                <button class="add-btn" id="addBtn" onclick="addToInvoice()">+ إضافة للفاتورة</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">💊 جميع الأدوية <span class="badge" id="gridBadge">100 دواء</span></div>
+            <div class="filters-bar">
+              <input type="text" class="filter-input" id="gridFilter" placeholder="🔍 ابحث في الأدوية..." oninput="filterGrid(this.value)">
+              <button class="filter-btn active" onclick="setGridFilter('all',this)">الكل</button>
+              <button class="filter-btn" onclick="setGridFilter('low',this)">⚠️ منخفض</button>
+              <button class="filter-btn" onclick="setGridFilter('out',this)">❌ نفد</button>
+            </div>
+            <div style="max-height:440px;overflow-y:auto;padding-left:4px;">
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;" id="quickMeds"></div>
+            </div>
+            <div id="gridCount" style="font-size:12px;color:var(--text3);margin-top:10px;text-align:center;"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Invoice -->
+        <div>
+          <div class="card">
+            <div class="invoice-header">
+              <div class="card-title" style="margin-bottom:0;">🧾 الفاتورة الحالية</div>
+              <div style="font-size:12px;color:var(--text3);" id="invDate"></div>
+            </div>
+            <div class="invoice-items" id="invoiceItems">
+              <div class="invoice-empty">لم يتم إضافة أدوية بعد<br>🔍 ابحث عن دواء لإضافته</div>
+            </div>
+            <div class="invoice-total" id="invoiceTotal" style="display:none;">
+              <div class="total-row"><span>الإجمالي الفرعي:</span><span id="subtotalDisp">0 جنيه</span></div>
+              <div class="total-row" id="discountRow" style="display:none;">
+                <span>الخصم: <span class="discount-tag" id="discountLabel"></span></span>
+                <span id="discountAmt" style="color:var(--red);">- 0 جنيه</span>
+              </div>
+              <div class="total-row" style="border-top:1px solid var(--border);padding-top:8px;margin-top:4px;">
+                <span style="font-weight:700;">الإجمالي النهائي:</span>
+                <span class="total-final" id="totalFinal">0 جنيه</span>
+              </div>
+            </div>
+            <div class="discount-section">
+              <div style="font-size:12px;color:var(--text3);margin-bottom:6px;">رمز الخصم (اكتب "offer.com")</div>
+              <input type="text" class="discount-input" id="discountCode" placeholder="أدخل رمز الخصم..." oninput="checkDiscount(this.value)">
+              <div class="discount-btns" id="discountBtns">
+                <button class="disc-btn" onclick="applyDiscount(15)">خصم 15%</button>
+                <button class="disc-btn" onclick="applyDiscount(20)">خصم 20%</button>
+                <button class="disc-btn" onclick="applyDiscount(25)">خصم 25%</button>
+              </div>
+            </div>
+            <div class="action-btns">
+              <button class="btn btn-primary" onclick="printInvoice()">🖨️ طباعة</button>
+              <button class="btn btn-warning" onclick="saveInvoice()">💾 حفظ</button>
+              <button class="btn btn-danger" onclick="clearInvoice()">🗑️ مسح</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INVENTORY TAB -->
+    <div id="tab-inventory" class="tab-panel">
+      <div class="section-title"><span>📦</span> إدارة المخزن</div>
+      <div class="card">
+        <div class="filters-bar" style="margin-bottom:20px;">
+          <input type="text" class="filter-input" id="invFilter" placeholder="🔍 ابحث في المخزن..." oninput="renderInventory()">
+          <button class="filter-btn active" id="invFilterAll" onclick="setInvFilter('all',this)">الكل <span id="cntAll"></span></button>
+          <button class="filter-btn" id="invFilterLow" onclick="setInvFilter('low',this)">⚠️ منخفض <span id="cntLow"></span></button>
+          <button class="filter-btn" id="invFilterOut" onclick="setInvFilter('out',this)">❌ نفد <span id="cntOut"></span></button>
+          <button class="btn btn-purple" style="flex:none;padding:8px 16px;font-size:12px;" onclick="addStockAll(10)">+ إضافة 10 للكل</button>
+          <button class="btn btn-primary" style="flex:none;padding:8px 16px;font-size:12px;" onclick="resetStock()">🔄 إعادة تعيين</button>
+        </div>
+        <div class="inv-table-wrap">
+          <table class="inv-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>اسم الدواء</th>
+                <th>السعر</th>
+                <th>المخزون الحالي</th>
+                <th>الحالة</th>
+                <th>تعديل الكمية</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryBody"></tbody>
+          </table>
+        </div>
+        <div id="invCount" style="font-size:12px;color:var(--text3);margin-top:12px;text-align:center;"></div>
+      </div>
+    </div>
+
+    <!-- RECORDS TAB -->
+    <div id="tab-records" class="tab-panel">
+      <div class="section-title"><span>📋</span> سجل الفواتير المحفوظة</div>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
+          <div style="font-size:13px;color:var(--text2);">الفواتير محفوظة لمدة 15 يوم تلقائياً</div>
+          <button class="btn btn-danger" style="flex:none;padding:8px 16px;" onclick="clearAllRecords()">🗑️ حذف الكل</button>
+        </div>
+        <div id="recordsContent"></div>
+      </div>
+    </div>
+
+    <!-- STATS TAB -->
+    <div id="tab-stats" class="tab-panel">
+      <div class="section-title"><span>📊</span> الإحصائيات</div>
+      <div class="stats-grid" id="statsGrid"></div>
+    </div>
+
+  </div>
+</div>
+
+<div id="printArea"></div>
+<div id="toast">✅ تمت العملية بنجاح</div>
+
+<script>
+// ===== MEDICINES DATABASE (100) =====
+const MEDICINES = [
+  {name:"Panadol",price:25},{name:"Panadol Extra",price:32},{name:"Brufen",price:28},
+  {name:"Cataflam",price:45},{name:"Voltaren",price:52},{name:"Augmentin",price:120},
+  {name:"Amoxicillin",price:35},{name:"Antinal",price:18},{name:"Flagyl",price:22},
+  {name:"Zithromax",price:185},{name:"Ketofan",price:38},{name:"Fastel",price:55},
+  {name:"Congestal",price:22},{name:"Otrivin",price:42},{name:"Cold Free",price:28},
+  {name:"Paracetamol",price:12},{name:"Aspirin",price:15},{name:"Spasmofen",price:35},
+  {name:"Buscopan",price:48},{name:"Dulcolax",price:32},{name:"Imodium",price:38},
+  {name:"Omeprazole",price:25},{name:"Controloc",price:75},{name:"Gaviscon",price:85},
+  {name:"Rennie",price:42},{name:"Ventolin",price:65},{name:"Seretide",price:320},
+  {name:"Flixotide",price:180},{name:"Claritine",price:58},{name:"Telfast",price:72},
+  {name:"Histazine",price:18},{name:"Allercet",price:28},{name:"Decancit SR",price:45},
+  {name:"Alphintern",price:62},{name:"Ambezim",price:55},{name:"Cystone",price:88},
+  {name:"Rowatinex",price:145},{name:"Urispas",price:95},{name:"Furadantin",price:35},
+  {name:"Bepanthen",price:75},{name:"Fucidin",price:120},{name:"Fucicort",price:135},
+  {name:"Betnovate",price:65},{name:"Dermovate",price:78},{name:"Kenacomb",price:85},
+  {name:"Panthenol",price:55},{name:"Johnson Baby Oil",price:48},{name:"Sebamed Shampoo",price:185},
+  {name:"Head & Shoulders",price:85},{name:"Sunsilk Shampoo",price:65},
+  {name:"L'Oreal Shampoo",price:125},{name:"Signal Toothpaste",price:38},
+  {name:"Colgate Toothpaste",price:42},{name:"Sensodyne",price:95},
+  {name:"Oral-B Toothbrush",price:55},{name:"Always Pads",price:45},
+  {name:"Fine Tissues",price:28},{name:"Dettol",price:38},{name:"Savlon",price:35},
+  {name:"Betadine",price:42},{name:"Strepsils",price:32},{name:"Tantum Verde",price:68},
+  {name:"Vicks Vaporub",price:35},{name:"Omega 3",price:95},{name:"Centrum Vitamins",price:145},
+  {name:"Feroglobin",price:120},{name:"Hairtonic",price:88},{name:"Perfectil",price:175},
+  {name:"Jointace",price:165},{name:"Calcimate",price:55},{name:"Caltrate",price:78},
+  {name:"Osteocare",price:185},{name:"Neurobion",price:45},{name:"Milga",price:52},
+  {name:"Depovit B12",price:28},{name:"Antodine",price:35},{name:"Zantac",price:42},
+  {name:"Digestin",price:38},{name:"Enervon-C",price:125},{name:"Cetal",price:22},
+  {name:"Adol",price:18},{name:"Efferalgan",price:42},{name:"Cold Control",price:35},
+  {name:"Nasacort",price:145},{name:"Avamys",price:165},{name:"Xyzal",price:95},
+  {name:"Brufen Cold",price:38},{name:"Tavanic",price:220},{name:"Suprax",price:185},
+  {name:"Cefotax",price:95},{name:"Ceftriaxone",price:120},{name:"Glucophage",price:22},
+  {name:"Diamicron",price:65},{name:"Amaryl",price:78},{name:"Lantus Insulin",price:285},
+  {name:"Novorapid",price:265},{name:"Humulin",price:195},{name:"One Touch Strips",price:145},
+  {name:"Accu-Chek",price:165},{name:"FreeStyle Libre",price:750}
+];
+
+// ===== STOCK =====
+const DEFAULT_STOCK = 20; // default qty per medicine on first run
+const LOW_THRESHOLD = 5;
+
+function loadStock() {
+  const saved = localStorage.getItem('mc_stock');
+  if (saved) return JSON.parse(saved);
+  // Initialize all medicines with DEFAULT_STOCK
+  const s = {};
+  MEDICINES.forEach(m => { s[m.name] = DEFAULT_STOCK; });
+  saveStock(s);
+  return s;
+}
+function saveStock(s) { localStorage.setItem('mc_stock', JSON.stringify(s)); }
+function getStock(name) { return (loadStock()[name] ?? DEFAULT_STOCK); }
+function setStock(name, qty) {
+  const s = loadStock(); s[name] = Math.max(0, qty); saveStock(s);
+}
+function deductStock(name, qty) {
+  const s = loadStock();
+  s[name] = Math.max(0, (s[name] ?? DEFAULT_STOCK) - qty);
+  saveStock(s);
+}
+
+function stockStatus(qty) {
+  if (qty === 0) return {label:'نفد', cls:'stock-out stock-chip'};
+  if (qty <= LOW_THRESHOLD) return {label:'منخفض', cls:'stock-low stock-chip'};
+  return {label:'متوفر', cls:'stock-ok stock-chip'};
+}
+
+// ===== STATE =====
+let invoiceItems = [];
+let currentDiscount = 0;
+let selectedMed = null;
+let theme = localStorage.getItem('theme') || 'dark';
+let invFilter = 'all';
+let gridFilterMode = 'all';
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  applyTheme();
+  updateTime(); setInterval(updateTime, 1000);
+  updateInvDate();
+  buildQuickMeds();
+  autoCleanRecords();
+  checkLowStockBanner();
+  document.getElementById('autocompleteList').addEventListener('mousedown', e => e.preventDefault());
+});
+
+// FLOATING PILLS
+(function(){
+  const c = document.getElementById('floatingPills');
+  for(let i=0;i<20;i++){
+    const p=document.createElement('div'); p.className='pill';
+    p.style.cssText=`left:${Math.random()*100}%;width:${4+Math.random()*8}px;height:${4+Math.random()*8}px;animation-duration:${8+Math.random()*12}s;animation-delay:${-Math.random()*12}s`;
+    c.appendChild(p);
+  }
+})();
+
+// ===== AUTH =====
+function doLogin(){
+  const pass=document.getElementById('loginPass').value;
+  const err=document.getElementById('loginError');
+  if(pass==='123123'){
+    err.style.display='none';
+    document.getElementById('loginPage').style.display='none';
+    showWelcome();
+  } else {
+    err.style.display='block';
+    document.getElementById('loginPass').style.borderColor='var(--red)';
+    setTimeout(()=>document.getElementById('loginPass').style.borderColor='',1500);
+  }
+}
+function showWelcome(){
+  document.getElementById('welcomePopup').style.display='flex';
+}
+function closeWelcome(){
+  document.getElementById('welcomePopup').style.display='none';
+  document.getElementById('mainApp').style.display='block';
+}
+function logout(){
+  if(confirm('هل تريد تسجيل الخروج؟')){
+    document.getElementById('mainApp').style.display='none';
+    document.getElementById('loginPage').style.display='flex';
+    document.getElementById('loginPass').value='';
+    document.getElementById('loginUser').value='';
+  }
+}
+
+// ===== THEME =====
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme',theme);
+  document.querySelector('.icon-btn[onclick="toggleTheme()"]').textContent=theme==='dark'?'☀️':'🌙';
+}
+function toggleTheme(){ theme=theme==='dark'?'light':'dark'; localStorage.setItem('theme',theme); applyTheme(); }
+
+// ===== TIME =====
+function updateTime(){ document.getElementById('currentTime').textContent=new Date().toLocaleTimeString('ar-EG'); }
+function updateInvDate(){ document.getElementById('invDate').textContent=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'}); }
+
+// ===== TABS =====
+function showTab(name, btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(name==='inventory') renderInventory();
+  if(name==='records') renderRecords();
+  if(name==='stats') renderStats();
+}
+
+// ===== LOW STOCK BANNER =====
+function checkLowStockBanner(){
+  const s = loadStock();
+  const low = MEDICINES.filter(m => (s[m.name]??DEFAULT_STOCK) <= LOW_THRESHOLD && (s[m.name]??DEFAULT_STOCK) > 0);
+  const out = MEDICINES.filter(m => (s[m.name]??DEFAULT_STOCK) === 0);
+  const banner = document.getElementById('lowStockBanner');
+  const hdr = document.getElementById('lowStockCount');
+  const total = low.length + out.length;
+  if(total > 0){
+    banner.classList.add('show');
+    document.getElementById('lowStockMsg').textContent = `يوجد ${out.length} دواء نفد من المخزن و${low.length} دواء بكمية منخفضة`;
+    hdr.style.display='block';
+    hdr.textContent = `⚠️ ${total} دواء يحتاج تموين`;
+  } else {
+    banner.classList.remove('show');
+    hdr.style.display='none';
+  }
+}
+
+// ===== SEARCH =====
+function handleSearch(val){
+  const list=document.getElementById('autocompleteList');
+  if(!val.trim()){list.style.display='none';document.getElementById('medResult').classList.remove('show');return;}
+  const matches=MEDICINES.filter(m=>m.name.toLowerCase().includes(val.toLowerCase())).slice(0,8);
+  if(!matches.length){list.style.display='none';return;}
+  const stock=loadStock();
+  list.innerHTML=matches.map(m=>{
+    const qty=stock[m.name]??DEFAULT_STOCK;
+    const st=stockStatus(qty);
+    return `<div class="autocomplete-item" onclick="selectMed('${m.name.replace(/'/,"\\'")}',${m.price})">
+      <span>${highlight(m.name,val)}</span>
+      <span style="display:flex;align-items:center;gap:6px;">
+        <span class="${st.cls}" style="font-size:10px;">${st.label} (${qty})</span>
+        <span class="price">${m.price} جنيه</span>
+      </span>
+    </div>`;
+  }).join('');
+  list.style.display='block';
+}
+
+function highlight(text,query){
+  const idx=text.toLowerCase().indexOf(query.toLowerCase());
+  if(idx===-1)return text;
+  return text.slice(0,idx)+'<strong style="color:var(--accent)">'+text.slice(idx,idx+query.length)+'</strong>'+text.slice(idx+query.length);
+}
+
+function selectMed(name,price){
+  selectedMed={name,price};
+  const qty=getStock(name);
+  const st=stockStatus(qty);
+  document.getElementById('searchInput').value=name;
+  document.getElementById('autocompleteList').style.display='none';
+  document.getElementById('resName').textContent=name;
+  document.getElementById('resPrice').textContent=price;
+  document.getElementById('resStock').innerHTML=`المخزون: <span class="${st.cls}">${st.label} — ${qty} قطعة</span>`;
+  document.getElementById('qtyInput').value=1;
+  document.getElementById('qtyInput').max=qty;
+  const addBtn=document.getElementById('addBtn');
+  if(qty===0){ addBtn.disabled=true; addBtn.textContent='❌ نفد من المخزن'; }
+  else { addBtn.disabled=false; addBtn.textContent='+ إضافة للفاتورة'; }
+  document.getElementById('medResult').classList.add('show');
+}
+
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.search-wrapper')) document.getElementById('autocompleteList').style.display='none';
+});
+
+function changeQty(delta){
+  const inp=document.getElementById('qtyInput');
+  const max=selectedMed?getStock(selectedMed.name):999;
+  inp.value=Math.min(max,Math.max(1,parseInt(inp.value||1)+delta));
+}
+
+// ===== QUICK MEDS GRID =====
+function buildQuickMeds(){ renderMedGrid(MEDICINES); }
+
+function renderMedGrid(list){
+  const stock=loadStock();
+  const grid=document.getElementById('quickMeds');
+  const count=document.getElementById('gridCount');
+  const badge=document.getElementById('gridBadge');
+  grid.innerHTML=list.map(m=>{
+    const qty=stock[m.name]??DEFAULT_STOCK;
+    const st=stockStatus(qty);
+    const isOut=qty===0;
+    const safeName=m.name.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+    return `<div onclick="${isOut?'showToast(\'❌ \'+\''+safeName+'\'+\' نفد من المخزن\',\'var(--red)\')':'selectMed(\''+safeName+'\','+m.price+')'}" style="background:var(--surface2);border:1px solid ${isOut?'rgba(239,68,68,.3)':'var(--border)'};border-radius:10px;padding:12px;cursor:pointer;transition:all .2s;text-align:center;opacity:${isOut?.6:1};" onmouseover="this.style.borderColor='var(--accent)';this.style.background='var(--surface3)'" onmouseout="this.style.borderColor='${isOut?'rgba(239,68,68,.3)':'var(--border)'}';this.style.background='var(--surface2)'">
+      <div style="font-size:11px;font-weight:700;color:var(--text);margin-bottom:4px;direction:ltr;line-height:1.3;">${m.name}</div>
+      <div style="font-size:11px;color:var(--yellow);font-weight:700;margin-bottom:4px;">${m.price} جنيه</div>
+      <span class="${st.cls}" style="font-size:10px;">${st.label} (${qty})</span>
+    </div>`;
+  }).join('');
+  count.textContent='عرض '+list.length+' من '+MEDICINES.length+' دواء';
+  badge.textContent=list.length+' دواء';
+}
+
+let gridSearch='', gridStatusFilter='all';
+
+function filterGrid(val){ gridSearch=val; applyGridFilter(); }
+function setGridFilter(mode,btn){
+  gridStatusFilter=mode;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  applyGridFilter();
+}
+function applyGridFilter(){
+  const stock=loadStock();
+  let list=MEDICINES;
+  if(gridSearch.trim()) list=list.filter(m=>m.name.toLowerCase().includes(gridSearch.toLowerCase()));
+  if(gridStatusFilter==='low') list=list.filter(m=>{const q=stock[m.name]??DEFAULT_STOCK;return q>0&&q<=LOW_THRESHOLD;});
+  if(gridStatusFilter==='out') list=list.filter(m=>(stock[m.name]??DEFAULT_STOCK)===0);
+  renderMedGrid(list);
+}
+
+// ===== INVOICE =====
+function addToInvoice(){
+  if(!selectedMed) return;
+  const qty=parseInt(document.getElementById('qtyInput').value)||1;
+  const avail=getStock(selectedMed.name);
+  if(avail===0){showToast('❌ هذا الدواء نفد من المخزن','var(--red)');return;}
+  if(qty>avail){showToast('⚠️ الكمية المطلوبة أكبر من المخزون ('+avail+' قطعة)','var(--yellow)');return;}
+
+  const existing=invoiceItems.find(i=>i.name===selectedMed.name);
+  if(existing){
+    const newQty=existing.qty+qty;
+    if(newQty>avail){showToast('⚠️ إجمالي الكمية يتجاوز المخزون','var(--yellow)');return;}
+    existing.qty=newQty;
+  } else {
+    invoiceItems.push({name:selectedMed.name,price:selectedMed.price,qty});
+  }
+  currentDiscount=0;
+  document.getElementById('discountCode').value='';
+  document.getElementById('discountBtns').style.display='none';
+  document.querySelectorAll('.disc-btn').forEach(b=>b.classList.remove('active'));
+  renderInvoice();
+  showToast('✅ تمت إضافة '+selectedMed.name+' للفاتورة');
+  document.getElementById('searchInput').value='';
+  document.getElementById('medResult').classList.remove('show');
+  selectedMed=null;
+}
+
+function renderInvoice(){
+  const container=document.getElementById('invoiceItems');
+  const totalDiv=document.getElementById('invoiceTotal');
+  if(!invoiceItems.length){
+    container.innerHTML='<div class="invoice-empty">لم يتم إضافة أدوية بعد<br>🔍 ابحث عن دواء لإضافته</div>';
+    totalDiv.style.display='none'; return;
+  }
+  container.innerHTML=invoiceItems.map((item,i)=>
+    `<div class="invoice-row">
+      <span class="inv-name">${item.name}</span>
+      <span class="inv-qty">× ${item.qty}</span>
+      <span class="inv-price">${(item.price*item.qty).toFixed(2)} جنيه</span>
+      <span class="inv-del" onclick="removeItem(${i})">✕</span>
+    </div>`
+  ).join('');
+  totalDiv.style.display='block';
+  updateTotals();
+}
+
+function removeItem(i){ invoiceItems.splice(i,1); renderInvoice(); }
+
+function updateTotals(){
+  const sub=invoiceItems.reduce((s,i)=>s+i.price*i.qty,0);
+  const disc=sub*currentDiscount/100;
+  const fin=sub-disc;
+  document.getElementById('subtotalDisp').textContent=sub.toFixed(2)+' جنيه';
+  document.getElementById('totalFinal').textContent=fin.toFixed(2)+' جنيه';
+  const dr=document.getElementById('discountRow');
+  if(currentDiscount>0){
+    dr.style.display='flex';
+    document.getElementById('discountLabel').textContent=currentDiscount+'%';
+    document.getElementById('discountAmt').textContent='- '+disc.toFixed(2)+' جنيه';
+  } else { dr.style.display='none'; }
+}
+
+function clearInvoice(){
+  if(invoiceItems.length&&!confirm('هل تريد مسح الفاتورة الحالية؟'))return;
+  invoiceItems=[]; currentDiscount=0;
+  document.getElementById('discountCode').value='';
+  document.getElementById('discountBtns').style.display='none';
+  renderInvoice();
+}
+
+// ===== DISCOUNT =====
+function checkDiscount(val){
+  const btns=document.getElementById('discountBtns');
+  if(val.trim().toLowerCase()==='offer.com'){
+    btns.style.display='flex'; showToast('🎉 تم قبول الكود! اختر نسبة الخصم');
+  } else {
+    btns.style.display='none'; currentDiscount=0;
+    document.querySelectorAll('.disc-btn').forEach(b=>b.classList.remove('active'));
+    if(invoiceItems.length) updateTotals();
+  }
+}
+function applyDiscount(pct){
+  currentDiscount=pct;
+  document.querySelectorAll('.disc-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  updateTotals(); showToast('✅ تم تطبيق خصم '+pct+'%');
+}
+
+// ===== SAVE INVOICE (deducts stock) =====
+function saveInvoice(){
+  if(!invoiceItems.length){showToast('⚠️ الفاتورة فارغة!','var(--yellow)');return;}
+  // Verify stock once more
+  for(const item of invoiceItems){
+    if(getStock(item.name)<item.qty){
+      showToast('⚠️ '+item.name+' لا يوجد كمية كافية في المخزن','var(--yellow)'); return;
+    }
+  }
+  const sub=invoiceItems.reduce((s,i)=>s+i.price*i.qty,0);
+  const disc=sub*currentDiscount/100;
+  const fin=sub-disc;
+  const record={
+    id:Date.now(),
+    date:new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'}),
+    items:[...invoiceItems], subtotal:sub.toFixed(2),
+    discount:currentDiscount, discountAmt:disc.toFixed(2), total:fin.toFixed(2)
+  };
+  const records=JSON.parse(localStorage.getItem('mc_records')||'[]');
+  records.unshift(record);
+  localStorage.setItem('mc_records',JSON.stringify(records));
+  // Deduct stock
+  invoiceItems.forEach(item=>deductStock(item.name,item.qty));
+  showToast('💾 تم حفظ الفاتورة وخصم المخزون');
+  clearInvoice();
+  buildQuickMeds(); checkLowStockBanner();
+}
+
+// ===== PRINT =====
+function printInvoice(){
+  if(!invoiceItems.length){showToast('⚠️ الفاتورة فارغة!','var(--yellow)');return;}
+  const sub=invoiceItems.reduce((s,i)=>s+i.price*i.qty,0);
+  const disc=sub*currentDiscount/100;
+  const fin=sub-disc;
+  const dateStr=new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  document.getElementById('printArea').innerHTML=`
+    <div style="font-family:'Cairo',sans-serif;direction:rtl;color:#000;background:#fff;padding:40px;max-width:600px;margin:0 auto;">
+      <div style="text-align:center;border-bottom:3px double #000;padding-bottom:20px;margin-bottom:20px;">
+        <div style="font-size:32px;">💊</div>
+        <h1 style="font-size:28px;font-weight:900;margin:4px 0;">MC PHARMACY</h1>
+        <h2 style="font-size:20px;font-weight:700;margin:0;">مركز الدواء</h2>
+        <p style="font-size:12px;color:#666;margin-top:8px;">نظام إدارة الصيدلية المتكامل</p>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:20px;font-size:13px;">
+        <div><strong>التاريخ:</strong> ${dateStr}</div>
+        <div><strong>رقم الفاتورة:</strong> #${Date.now().toString().slice(-6)}</div>
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:14px;">
+        <thead><tr style="background:#f0f0f0;">
+          <th style="padding:10px;text-align:right;border:1px solid #ddd;">الدواء</th>
+          <th style="padding:10px;text-align:center;border:1px solid #ddd;">الكمية</th>
+          <th style="padding:10px;text-align:center;border:1px solid #ddd;">سعر الوحدة</th>
+          <th style="padding:10px;text-align:left;border:1px solid #ddd;">الإجمالي</th>
+        </tr></thead>
+        <tbody>${invoiceItems.map(i=>`<tr>
+          <td style="padding:10px;border:1px solid #ddd;direction:ltr;text-align:right;">${i.name}</td>
+          <td style="padding:10px;border:1px solid #ddd;text-align:center;">${i.qty}</td>
+          <td style="padding:10px;border:1px solid #ddd;text-align:center;">${i.price} جنيه</td>
+          <td style="padding:10px;border:1px solid #ddd;text-align:left;font-weight:bold;">${(i.price*i.qty).toFixed(2)} جنيه</td>
+        </tr>`).join('')}</tbody>
+      </table>
+      <div style="margin-top:20px;border-top:2px solid #000;padding-top:12px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:14px;"><span>الإجمالي الفرعي:</span><span>${sub.toFixed(2)} جنيه</span></div>
+        ${currentDiscount>0?`<div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:14px;color:green;"><span>الخصم (${currentDiscount}%):</span><span>- ${disc.toFixed(2)} جنيه</span></div>`:''}
+        <div style="display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid #000;font-size:18px;font-weight:900;"><span>الإجمالي النهائي:</span><span>${fin.toFixed(2)} جنيه</span></div>
+      </div>
+      <div style="text-align:center;margin-top:32px;font-size:12px;color:#666;border-top:1px dashed #ccc;padding-top:16px;">
+        شكراً لتعاملكم مع مركز الدواء • MC PHARMACY<br>نتمنى لكم الصحة والعافية 💊
+      </div>
+    </div>`;
+  document.getElementById('printArea').style.display='block';
+  window.print();
+  setTimeout(()=>{ document.getElementById('printArea').style.display='none'; },500);
+}
+
+// ===== INVENTORY =====
+let invStatusFilter='all';
+function setInvFilter(mode,btn){
+  invStatusFilter=mode;
+  document.querySelectorAll('[id^="invFilter"]').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderInventory();
+}
+
+function renderInventory(){
+  const stock=loadStock();
+  const search=(document.getElementById('invFilter').value||'').toLowerCase();
+  let list=MEDICINES.map((m,i)=>({...m,qty:stock[m.name]??DEFAULT_STOCK,idx:i}));
+
+  const allCnt=list.length;
+  const lowCnt=list.filter(m=>m.qty>0&&m.qty<=LOW_THRESHOLD).length;
+  const outCnt=list.filter(m=>m.qty===0).length;
+  document.getElementById('cntAll').textContent='('+allCnt+')';
+  document.getElementById('cntLow').textContent='('+lowCnt+')';
+  document.getElementById('cntOut').textContent='('+outCnt+')';
+
+  if(search) list=list.filter(m=>m.name.toLowerCase().includes(search));
+  if(invStatusFilter==='low') list=list.filter(m=>m.qty>0&&m.qty<=LOW_THRESHOLD);
+  if(invStatusFilter==='out') list=list.filter(m=>m.qty===0);
+
+  const tbody=document.getElementById('inventoryBody');
+  if(!list.length){ tbody.innerHTML='<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text3);">لا توجد نتائج</td></tr>'; return; }
+
+  tbody.innerHTML=list.map(m=>{
+    const st=stockStatus(m.qty);
+    const rowCls=m.qty===0?'out-row':m.qty<=LOW_THRESHOLD?'low-row':'';
+    return `<tr class="${rowCls}">
+      <td style="color:var(--text3);font-size:12px;">${m.idx+1}</td>
+      <td style="font-weight:700;direction:ltr;">${m.name}</td>
+      <td style="color:var(--yellow);font-weight:700;">${m.price} جنيه</td>
+      <td style="font-weight:900;font-size:16px;color:${m.qty===0?'var(--red)':m.qty<=LOW_THRESHOLD?'var(--yellow)':'var(--green)'};">${m.qty}</td>
+      <td><span class="${st.cls}">${st.label}</span></td>
+      <td>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <input type="number" class="qty-edit" id="qe_${m.idx}" value="${m.qty}" min="0" max="9999">
+        </div>
+      </td>
+      <td>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="save-qty-btn" onclick="saveQty('${m.name.replace(/'/,"\\'")}',${m.idx})">💾 حفظ</button>
+          <button class="save-qty-btn" style="background:var(--accent2);" onclick="addQty('${m.name.replace(/'/,"\\'")}',${m.idx},10)">+10</button>
+          <button class="save-qty-btn" style="background:var(--accent2);" onclick="addQty('${m.name.replace(/'/,"\\'")}',${m.idx},50)">+50</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+  document.getElementById('invCount').textContent='عرض '+list.length+' من '+allCnt+' دواء';
+}
+
+function saveQty(name,idx){
+  const val=parseInt(document.getElementById('qe_'+idx).value)||0;
+  setStock(name,val);
+  renderInventory(); buildQuickMeds(); checkLowStockBanner();
+  showToast('✅ تم تحديث مخزون '+name);
+}
+
+function addQty(name,idx,amount){
+  const current=getStock(name);
+  const newVal=current+amount;
+  setStock(name,newVal);
+  document.getElementById('qe_'+idx).value=newVal;
+  renderInventory(); buildQuickMeds(); checkLowStockBanner();
+  showToast('✅ تمت إضافة '+amount+' لـ '+name);
+}
+
+function addStockAll(amount){
+  const s=loadStock();
+  MEDICINES.forEach(m=>{ s[m.name]=(s[m.name]??DEFAULT_STOCK)+amount; });
+  saveStock(s); renderInventory(); buildQuickMeds(); checkLowStockBanner();
+  showToast('✅ تمت إضافة '+amount+' لجميع الأدوية');
+}
+
+function resetStock(){
+  if(!confirm('هل تريد إعادة تعيين المخزون لجميع الأدوية إلى '+DEFAULT_STOCK+'؟'))return;
+  const s={};
+  MEDICINES.forEach(m=>{ s[m.name]=DEFAULT_STOCK; });
+  saveStock(s); renderInventory(); buildQuickMeds(); checkLowStockBanner();
+  showToast('🔄 تم إعادة تعيين المخزون');
+}
+
+// ===== RECORDS =====
+function autoCleanRecords(){
+  const records=JSON.parse(localStorage.getItem('mc_records')||'[]');
+  const cutoff=Date.now()-15*24*60*60*1000;
+  const filtered=records.filter(r=>r.id>cutoff);
+  if(filtered.length!==records.length) localStorage.setItem('mc_records',JSON.stringify(filtered));
+}
+function renderRecords(){
+  const records=JSON.parse(localStorage.getItem('mc_records')||'[]');
+  const container=document.getElementById('recordsContent');
+  if(!records.length){ container.innerHTML='<div class="no-records">📭 لا توجد فواتير محفوظة</div>'; return; }
+  container.innerHTML=`<table class="records-table">
+    <thead><tr><th>#</th><th>التاريخ</th><th>عدد الأصناف</th><th>الخصم</th><th>الإجمالي</th></tr></thead>
+    <tbody>${records.map((r,i)=>`<tr>
+      <td>${records.length-i}</td>
+      <td style="font-size:12px;">${r.date}</td>
+      <td><span class="rec-badge">${r.items.length} صنف</span></td>
+      <td>${r.discount>0?`<span style="color:var(--green)">${r.discount}%</span>`:'—'}</td>
+      <td style="font-weight:700;color:var(--accent)">${r.total} جنيه</td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+function clearAllRecords(){
+  if(!confirm('هل تريد حذف جميع الفواتير المحفوظة؟'))return;
+  localStorage.removeItem('mc_records'); renderRecords(); showToast('🗑️ تم حذف جميع الفواتير');
+}
+
+// ===== STATS =====
+function renderStats(){
+  const records=JSON.parse(localStorage.getItem('mc_records')||'[]');
+  const stock=loadStock();
+  const totalRev=records.reduce((s,r)=>s+parseFloat(r.total),0);
+  const avg=records.length?(totalRev/records.length).toFixed(2):0;
+  const allMeds={};
+  records.forEach(r=>r.items.forEach(i=>{ allMeds[i.name]=(allMeds[i.name]||0)+i.qty; }));
+  const topMed=Object.entries(allMeds).sort((a,b)=>b[1]-a[1])[0];
+  const outCount=MEDICINES.filter(m=>(stock[m.name]??DEFAULT_STOCK)===0).length;
+  const lowCount=MEDICINES.filter(m=>{const q=stock[m.name]??DEFAULT_STOCK;return q>0&&q<=LOW_THRESHOLD;}).length;
+  const totalStock=Object.values(stock).reduce((s,v)=>s+v,0);
+  document.getElementById('statsGrid').innerHTML=`
+    <div class="stat-card"><span class="stat-icon">📋</span><div class="stat-value">${records.length}</div><div class="stat-label">إجمالي الفواتير</div></div>
+    <div class="stat-card"><span class="stat-icon">💰</span><div class="stat-value">${totalRev.toFixed(0)}</div><div class="stat-label">إجمالي المبيعات (جنيه)</div></div>
+    <div class="stat-card"><span class="stat-icon">📊</span><div class="stat-value">${avg}</div><div class="stat-label">متوسط الفاتورة (جنيه)</div></div>
+    <div class="stat-card"><span class="stat-icon">⭐</span><div class="stat-value" style="font-size:14px;">${topMed?topMed[0]:'—'}</div><div class="stat-label">الأكثر مبيعاً</div></div>
+    <div class="stat-card"><span class="stat-icon">📦</span><div class="stat-value">${totalStock}</div><div class="stat-label">إجمالي المخزون</div></div>
+    <div class="stat-card"><span class="stat-icon">⚠️</span><div class="stat-value" style="color:var(--yellow);">${lowCount}</div><div class="stat-label">أدوية منخفضة</div></div>
+    <div class="stat-card"><span class="stat-icon">❌</span><div class="stat-value" style="color:var(--red);">${outCount}</div><div class="stat-label">أدوية نفدت</div></div>
+    <div class="stat-card"><span class="stat-icon">💊</span><div class="stat-value">${MEDICINES.length}</div><div class="stat-label">أصناف في القاعدة</div></div>
+  `;
+}
+
+// ===== TOAST =====
+function showToast(msg,color){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.style.background=color||'var(--green)';
+  t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2800);
+}
+</script>
+</body>
+</html>
